@@ -8,6 +8,16 @@ The firmware combines advanced temperature management, CR Touch integration, bed
 
 ---
 
+## 🏆 A Unique Feature: View Bed Mesh
+
+One of the main highlights of this project is its **View Bed Mesh** functionality.
+
+This project aims to bring Bed Mesh visualization directly to the Ender-2 Pro display, allowing users to inspect their bed leveling measurements without requiring an external computer or additional software.
+
+Our goal is to make advanced bed leveling visualization accessible through a free, customized firmware solution.
+
+**Advanced features. No additional cost.**
+
 ## ✨ Features
 
 ### 🌡️ Advanced Temperature Control
