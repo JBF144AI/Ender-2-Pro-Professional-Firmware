@@ -8,6 +8,17 @@ The firmware combines advanced temperature management, CR Touch integration, bed
 
 ---
 
+## 🎯 The Problem & The Motivation
+
+As I wanted to upgrade my Ender-2 Pro to a newer version of Marlin and have features such as **View Bed Mesh**, I faced an unexpected challenge: my motherboard (V2.4.S4, HC32F460) is relatively uncommon, making it difficult to find compatible firmware with the features I wanted.
+
+Instead of compromising on functionality or relying on outdated firmware, I decided to take on the challenge myself and develop my own custom Marlin firmware specifically for the Ender-2 Pro.
+
+My goal was not simply to make Marlin work on this motherboard, but to create a firmware that combines modern features, improved safety, reliability and an enhanced user experience.
+
+This project is the result of that effort.
+
+
 ## 🏆 A Unique Feature: View Bed Mesh
 
 One of the main highlights of this project is its **View Bed Mesh** functionality.
