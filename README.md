@@ -1,90 +1,163 @@
-# Ender-2 Pro Custom Marlin Firmware
+# JBF144AI Ender-2 Pro Enhanced Firmware
 
-### An enhanced Marlin firmware experience for the Creality Ender-2 Pro.
+### An enhanced Marlin firmware configuration developed specifically for the Creality Ender-2 Pro.
 
-This project is a customized version of Marlin firmware, specifically configured for the Creality Ender-2 Pro.
+This project is a customized version of Marlin firmware, designed to improve temperature control, bed leveling, printer safety and overall usability.
 
-The goal is to improve temperature control, bed leveling, usability and printer safety while providing useful features that are not always available in stock firmware.
+The firmware combines advanced temperature management, CR Touch integration, bed mesh visualization and additional safety configurations in one customized package.
+
+---
 
 ## ✨ Features
 
 ### 🌡️ Advanced Temperature Control
-- **MPC Hotend Control:** Model Predictive Control for more advanced hotend temperature regulation.
-- **PID Bed Heating:** PID-based bed temperature control for consistent heating performance.
+- **MPC Hotend Control:** Model Predictive Control for advanced hotend temperature regulation.
+- **PID Bed Heating:** PID-based bed temperature control.
+- **Temperature Monitoring:** Additional temperature monitoring and protection configurations.
 
-### 📐 Bed Leveling & Visualization
+### 📐 Bed Leveling & Calibration
 - **CR Touch Support:** Automatic bed leveling using the CR Touch sensor.
 - **Bed Mesh Visualization:** View measured bed mesh values directly on the printer's display.
-- **Probe Offset Configuration:** Customized probe offsets for the Ender-2 Pro.
+- **Customized Probe Offsets:** Configured specifically for the Ender-2 Pro.
+- **Optimized Bed Geometry:** Corrected probing area and bed dimensions.
 
 ### 🎛️ User Experience
 - **Baby Stepping:** Fine Z-offset adjustments during printing.
-- **View Bed Mesh:** Easily inspect bed leveling measurements.
+- **View Bed Mesh:** Inspect bed leveling measurements directly from the display.
 - **Display Buzzer:** Audible feedback through the printer's display.
+- **SD Card Support:** Configured SD card functionality.
 
-### 🛡️ Safety & Reliability
-- Thermal protection configurations.
+### 🛡️ Safety Features
+Safety was one of the main priorities during firmware development.
+
+The configuration includes:
+
+- Thermal runaway protection.
+- Hotend temperature protection.
 - Bed temperature monitoring.
+- `WATCH_BED_TEMP_INCREASE` enabled.
 - Software endstops.
+- CR Touch integration.
 - Additional firmware safety configurations.
 
-## 🔧 Hardware Compatibility
+These protections help improve printer safety but cannot prevent every possible hardware or electrical failure.
+
+---
+
+## 🔧 Bug Fixes & Improvements
+
+Several hardware configuration and firmware issues were identified and corrected during development.
+
+### Motion & Bed Leveling
+- Fixed reversed X-axis movement.
+- Fixed reversed Y-axis movement.
+- Corrected bed dimensions from 200 × 200 mm to 165 × 165 mm.
+- Corrected CR Touch probing geometry.
+- Fixed probe positioning that caused probing points to move outside the bed.
+- Configured custom probe offsets:
+  - X: -35.5 mm
+  - Y: -18.5 mm
+  - Z: 0 mm
+- Corrected probe configuration and pin assignment.
+- Fixed Bed Mesh visualization menu integration.
+
+### Temperature Control
+- Added MPC hotend temperature control.
+- Configured PID bed temperature control.
+- Improved bed heating performance through temperature calibration.
+
+### Firmware Compilation & Configuration
+- Fixed PlatformIO compilation errors.
+- Corrected serial port configuration.
+- Replaced outdated `K1` configuration with `PID_K1`.
+- Added missing `START_MENU()` integration for View Bed Mesh.
+- Corrected SD card read functionality.
+
+### User Interface
+- Integrated Bed Mesh viewing functionality into the display menu.
+- Added support for inspecting leveling measurements directly on the printer.
+
+---
+
+## 🖥️ Hardware Compatibility
 
 | Component | Configuration |
 |---|---|
 | Printer | Creality Ender-2 Pro |
 | Mainboard | V2.4.S4 |
 | MCU | HC32F460 |
-| Bed Leveling | CR Touch |
-| Firmware | Marlin |
-| Build Environment | PlatformIO |
+| Bed Leveling Sensor | CR Touch |
+| Firmware Base | Marlin |
+| Bed Dimensions | 165 × 165 mm |
 
-## 🚀 Why This Firmware?
+**Important:** This firmware is configured for the specified hardware. Compatibility with other motherboard revisions is not guaranteed.
 
-Unlike a basic stock configuration, this firmware combines several useful improvements into one customized package.
+---
 
-Its main advantages include:
+## 💻 Development Environment
 
-- Advanced hotend temperature control with MPC.
-- Dedicated PID bed temperature control.
-- Direct bed mesh visualization on the printer screen.
-- CR Touch integration with customized probe geometry.
-- Improved control over the first printing layer through Baby Stepping.
-- Additional safety-oriented firmware configurations.
+The firmware was developed and configured using:
 
-The focus is not simply adding features, but making them work together in a firmware configuration designed specifically for the Ender-2 Pro.
+- **Programming Language:** C++
+- **IDE:** Visual Studio Code
+- **Build System:** PlatformIO
+- **Firmware Framework:** Marlin
+- **Target Platform:** HC32
 
-## ⚙️ Installation
+The configuration was customized through Marlin's configuration files and compiled using PlatformIO.
 
-1. Download the firmware release from this repository.
-2. Copy the firmware file to a compatible microSD card.
-3. Follow the required firmware flashing procedure for the Ender-2 Pro.
-4. Restart the printer.
-5. Verify the firmware version and check the printer's configuration.
+---
 
-**Important:** Firmware compatibility depends on the exact motherboard and hardware configuration. Always verify compatibility before flashing.
+## 🚀 Installation
+
+### Ender-2 Pro Firmware Installation
+
+Follow these steps carefully when installing the firmware:
+
+1. Format a compatible microSD card.
+2. Create a folder named `user` in the root directory of the SD card.
+3. Copy the firmware `.bin` file into the `user` folder.
+4. Make sure the firmware file has a different filename each time you flash a new version.
+5. Insert the microSD card into the printer.
+6. Restart the printer and allow the firmware update process to complete.
+7. Verify that the new firmware has been installed successfully.
+
+**Important Installation Notes:**
+
+- The firmware file must be placed inside the `user` folder.
+- Use a different filename for every new firmware installation.
+- Do not interrupt the flashing process.
+- Make sure the firmware matches your motherboard.
+
+---
 
 ## ⚠️ Disclaimer
 
-This is a community-developed custom firmware project.
+This is an independently developed custom firmware project based on Marlin.
 
-Although safety-related firmware protections are configured, firmware cannot guarantee protection against every electrical, mechanical or hardware failure.
+Although additional safety configurations have been implemented, no firmware can guarantee complete protection against hardware failures, electrical problems or mechanical faults.
 
-Always supervise initial testing and verify that thermal protections and printer functions operate correctly.
+Always supervise your printer, especially during initial testing.
 
 Use this firmware at your own risk.
 
+---
+
 ## 📖 Credits
 
-- Based on the open-source [Marlin Firmware](https://github.com/MarlinFirmware/Marlin) project.
-- Customized and configured specifically for the Creality Ender-2 Pro.
+This project is based on the open-source Marlin Firmware project.
+
+Original project:
+https://github.com/MarlinFirmware/Marlin
+
+All custom configurations and modifications were developed specifically for the Creality Ender-2 Pro.
+
+---
 
 ## 👨‍💻 Developer
 
 **JBF144AI**
 
-Developed with a focus on 3D printing, firmware customization and improving the Ender-2 Pro experience.
+Developed with an interest in embedded systems, firmware development, 3D printing and mechatronics.
 
----
-
-⭐ If you find this project useful, consider giving the repository a star!
+If you find this project useful, consider giving this repository a ⭐ Star!
